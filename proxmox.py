@@ -59,6 +59,19 @@ def list_vms():
     return msg
 
 
+def list_guests():
+    """Containers and VMs as plain dicts, containers first, each sorted by VMID."""
+    guests = [
+        {'vmid': c['vmid'], 'name': c.get('name', ''), 'status': c['status'], 'type': 'lxc'}
+        for c in get_containers(proxmox, NODE)
+    ]
+    guests += [
+        {'vmid': v['vmid'], 'name': v.get('name', ''), 'status': v['status'], 'type': 'qemu'}
+        for v in get_vms(proxmox, NODE)
+    ]
+    return guests
+
+
 def get_cpu():
 
     msg = f"CPU usage on {NODE}:\n"
