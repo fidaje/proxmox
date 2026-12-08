@@ -270,7 +270,9 @@ def main() -> None:
     # Any other plain text: show the menu again
     application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, unknown_text))
 
-    application.run_polling()
+    # Without an explicit list Telegram reuses the bot's last saved one, which may be
+    # message-only: then taps on inline buttons (callback queries) never reach the bot.
+    application.run_polling(allowed_updates=Update.ALL_TYPES)
 
 
 
